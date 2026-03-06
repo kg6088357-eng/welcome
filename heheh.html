@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome back hehe</title>
+
+<style>
+
+body{
+margin:0;
+min-height:100vh;
+font-family:Arial,sans-serif;
+text-align:center;
+color:#ff7eb3;
+overflow-x:hidden;
+background:radial-gradient(circle at top,#2b0033,#120016,#050008);
+padding:40px 20px;
+position:relative;
+}
+
+/* TITLE */
+
+h1{
+font-size:clamp(30px,6vw,56px);
+margin-bottom:10px;
+animation:bounce 2.5s infinite;
+text-shadow:0 0 20px #ff4b91;
+}
+
+p{
+font-size:clamp(16px,3vw,22px);
+max-width:650px;
+margin:auto;
+line-height:1.7;
+color:#ffc1e3;
+}
+
+/* GALLERY */
+
+.gallery{
+display:flex;
+gap:22px;
+flex-wrap:wrap;
+justify-content:center;
+margin:40px 0;
+z-index:2;
+position:relative;
+}
+
+.gallery img{
+width:250px;
+height:300px;
+object-fit:cover;
+border-radius:22px;
+box-shadow:0 0 25px rgba(255,75,145,.7);
+transition:transform .4s,box-shadow .4s,filter .4s;
+}
+
+.gallery img:hover{
+transform:scale(1.1) rotate(-1deg);
+box-shadow:0 0 70px rgba(255,75,145,1);
+filter:brightness(1.1);
+}
+
+/* BUTTON */
+
+button{
+padding:14px 30px;
+font-size:18px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#ff4b91,#ff75c3);
+color:white;
+cursor:pointer;
+margin-top:20px;
+transition:transform .3s,box-shadow .3s;
+box-shadow:0 0 20px rgba(255,75,145,.8);
+animation:pulse 2.5s infinite;
+z-index:2;
+position:relative;
+}
+
+button:hover{
+transform:scale(1.12);
+box-shadow:0 0 45px rgba(255,75,145,1);
+}
+
+@keyframes pulse{
+0%{box-shadow:0 0 10px rgba(255,75,145,.6);}
+50%{box-shadow:0 0 45px rgba(255,75,145,1);}
+100%{box-shadow:0 0 10px rgba(255,75,145,.6);}
+}
+
+/* MODAL */
+
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.9);
+display:flex;
+justify-content:center;
+align-items:center;
+opacity:0;
+visibility:hidden;
+transition:.3s;
+z-index:6;
+}
+
+.modal.active{
+opacity:1;
+visibility:visible;
+}
+
+.modal-content{
+background:#16001f;
+padding:35px;
+border-radius:24px;
+color:#ffc1e3;
+max-width:420px;
+box-shadow:0 0 50px rgba(255,75,145,1);
+animation:pop .35s ease;
+}
+
+.close-btn{
+margin-top:15px;
+background:#ff4b91;
+color:white;
+border:none;
+padding:10px 22px;
+border-radius:20px;
+cursor:pointer;
+}
+
+/* FLOATING HEARTS */
+
+.hearts-container{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+pointer-events:none;
+z-index:0;
+}
+
+.heart{
+position:absolute;
+color:#ff4b91;
+filter:drop-shadow(0 0 12px #ff4b91);
+animation:float linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{transform:translateY(110vh) rotate(0deg);opacity:0;}
+10%{opacity:.7;}
+90%{opacity:.7;}
+100%{transform:translateY(-130vh) rotate(720deg);opacity:0;}
+}
+
+/* CURSOR TRAIL */
+
+.trail-heart{
+position:fixed;
+pointer-events:none;
+color:#ff75c3;
+filter:drop-shadow(0 0 12px #ff4b91);
+animation:trailFade 1s linear forwards;
+z-index:3;
+}
+
+@keyframes trailFade{
+0%{transform:scale(1);opacity:1;}
+100%{transform:scale(.15) translateY(-30px);opacity:0;}
+}
+
+/* CLICK BURST */
+
+.burst{
+position:fixed;
+pointer-events:none;
+animation:burst 900ms forwards;
+}
+
+@keyframes burst{
+0%{transform:scale(.4);opacity:1;}
+100%{transform:translateY(-80px) scale(.1);opacity:0;}
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-14px);}
+}
+
+@keyframes pop{
+from{transform:scale(.8);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+.gallery img{width:45%;height:auto;}
+}
+
+@media(max-width:500px){
+.gallery img{width:90%;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts-container" id="hearts"></div>
+
+<h1>I'm Happy You're Back ❤️</h1>
+
+<p>
+You came back into my life and everything feels lighter again.
+I missed your voice, your presence, your warmth.
+This time I choose patience, effort, consistency.
+I choose us.
+</p>
+
+<div class="gallery">
+<img src="4f43523b-8aec-401b-85e2-8ed0ca4dfaf9.jpg">
+<img src="8a638cbf-e631-4691-8c50-783682c86b1a.jpg">
+<img src="f1011db7-1b4f-46ca-832b-2607352e4138.jpg">
+</div>
+
+<button onclick="openModal()">Click Me</button>
+
+<div class="modal" id="loveModal">
+<div class="modal-content">
+<p>
+I promise stronger effort, more care, and more understanding.
+I will protect what we are building.
+I will not take your presence for granted again.
+</p>
+<button class="close-btn" onclick="closeModal()">Close</button>
+</div>
+</div>
+
+<script>
+
+/* MODAL */
+
+const modal=document.getElementById("loveModal")
+
+function openModal(){
+modal.classList.add("active")
+}
+
+function closeModal(){
+modal.classList.remove("active")
+}
+
+document.addEventListener("keydown",function(e){
+if(e.key==="Escape") closeModal()
+})
+
+/* FLOATING HEARTS */
+
+const container=document.getElementById("hearts")
+const symbols=["❤","💖","💕","💗","💝","💘"]
+
+setInterval(function(){
+
+const heart=document.createElement("div")
+heart.className="heart"
+
+heart.innerHTML=symbols[Math.floor(Math.random()*symbols.length)]
+heart.style.left=Math.random()*100+"%"
+heart.style.animationDuration=(Math.random()*7+8)+"s"
+heart.style.fontSize=(Math.random()*28+16)+"px"
+
+container.appendChild(heart)
+
+setTimeout(function(){heart.remove()},15000)
+
+},550)
+
+/* CURSOR TRAIL */
+
+function spawnHeart(x,y){
+
+const heart=document.createElement("div")
+heart.className="trail-heart"
+
+heart.innerHTML=symbols[Math.floor(Math.random()*symbols.length)]
+heart.style.left=x+"px"
+heart.style.top=y+"px"
+heart.style.fontSize=(Math.random()*20+16)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(function(){heart.remove()},900)
+
+}
+
+document.addEventListener("mousemove",function(e){
+spawnHeart(e.clientX,e.clientY)
+})
+
+document.addEventListener("touchmove",function(e){
+const t=e.touches[0]
+spawnHeart(t.clientX,t.clientY)
+})
+
+/* CLICK HEART BURST */
+
+document.addEventListener("click",function(e){
+
+for(let i=0;i<6;i++){
+
+const heart=document.createElement("div")
+heart.className="burst"
+heart.innerHTML=symbols[Math.floor(Math.random()*symbols.length)]
+
+heart.style.left=e.clientX+"px"
+heart.style.top=e.clientY+"px"
+heart.style.fontSize=(Math.random()*24+18)+"px"
+
+document.body.appendChild(heart)
+
+setTimeout(function(){heart.remove()},900)
+
+}
+
+})
+
+</script>
+
+</body>
+</html>
